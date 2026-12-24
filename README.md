@@ -10,22 +10,57 @@ Instead of dismissing a menu and modally presenting a sheet, a single continuous
 
 ## What's Inside
 
-- **`MorphingAttachmentPicker.swift`** — Standalone, zero-dependency drop-in SwiftUI file (PhotoKit inline grid, `PhotosPicker` handoff, `UIDocumentPickerViewController` file picker, and `UIImagePickerController` camera capture).
+- **`Package.swift` + `MorphingAttachmentPicker.swift`** — Installable Swift Package (`import MorphingAttachmentPicker`) and standalone zero-dependency single-file drop-in (PhotoKit inline grid, `PhotosPicker` handoff, `UIDocumentPickerViewController` file picker, and `UIImagePickerController` camera capture).
+- **`skills/apple-design-skills/`** — Installable Agent Skill (`npx skills add Alhwyn/morphing-attachment-picker`) teaching coding agents how to build iOS 26 Liquid Glass morphing interfaces without breaking backdrop refraction or layout (also linked under `.cursor/skills/apple-design-skills` for automatic Cursor discovery).
 - **`Sources/` + `MorphingAttachmentPicker.xcodeproj` + `project.yml`** — Full interactive demo app on a minimal pure-black canvas featuring the composer bar, morphing menu, photo grid with shared-element flight animation, inline camera viewfinder, and file picker.
 
 ## Requirements
 
 - iOS 26.0+
 - Xcode 26 / 27+
-- Swift 6
+- Swift 6.2+ (Swift Package) / Swift 6
 
 ## Quick Start
 
-### Option 1: Drop-In Single File
+### Option 1: Install the Agent Skill (`apple-design-skills`)
 
-Copy [`MorphingAttachmentPicker.swift`](./MorphingAttachmentPicker.swift) into your iOS 26+ SwiftUI project and add `NSPhotoLibraryUsageDescription` and `NSCameraUsageDescription` to your `Info.plist`.
+Install with the [Skills CLI](https://github.com/vercel-labs/skills) (works with Cursor, Claude Code, Codex, and other agents):
+
+```bash
+npx skills add Alhwyn/morphing-attachment-picker
+```
+
+Or target Cursor specifically (add `-g` for all projects):
+
+```bash
+npx skills add Alhwyn/morphing-attachment-picker -a cursor
+```
+
+Skill source: [`skills/apple-design-skills/SKILL.md`](./skills/apple-design-skills/SKILL.md) and [`skills/apple-design-skills/references/liquid-glass-morphing.md`](./skills/apple-design-skills/references/liquid-glass-morphing.md).
+
+### Option 2: Swift Package Manager
+
+Add the package in Xcode (**File -> Add Package Dependencies...**) or in your `Package.swift`:
 
 ```swift
+dependencies: [
+    .package(url: "https://github.com/Alhwyn/morphing-attachment-picker.git", branch: "main"),
+]
+```
+
+Then import it and add `NSPhotoLibraryUsageDescription` and `NSCameraUsageDescription` to your `Info.plist`:
+
+```swift
+import MorphingAttachmentPicker
+import SwiftUI
+```
+
+### Option 3: Drop-In Single File
+
+Copy [`MorphingAttachmentPicker.swift`](./MorphingAttachmentPicker.swift) directly into your iOS 26+ SwiftUI project and add `NSPhotoLibraryUsageDescription` and `NSCameraUsageDescription` to your `Info.plist`.
+
+```swift
+import MorphingAttachmentPicker // omit if copying the single file
 import SwiftUI
 
 struct ComposerExample: View {
@@ -76,7 +111,7 @@ struct ComposerExample: View {
 }
 ```
 
-### Option 2: Run the Demo App
+### Option 4: Run the Demo App
 
 Open `MorphingAttachmentPicker.xcodeproj` in Xcode and run on any iOS 26+ simulator or device.
 
