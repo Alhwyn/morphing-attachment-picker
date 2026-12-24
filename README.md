@@ -12,6 +12,7 @@ Instead of dismissing a menu and modally presenting a sheet, a single continuous
 
 - **`MorphingAttachmentPicker.swift`** — Standalone, zero-dependency drop-in SwiftUI file (PhotoKit inline grid, `PhotosPicker` handoff, `UIDocumentPickerViewController` file picker, and `UIImagePickerController` camera capture).
 - **`Sources/` + `MorphingAttachmentPicker.xcodeproj` + `project.yml`** — Full interactive demo app on a minimal pure-black canvas featuring the composer bar, morphing menu, photo grid with shared-element flight animation, inline camera viewfinder, and file picker.
+- **`.cursor/skills/apple-design-skills/`** — Reusable Cursor Agent Skill teaching agents how to build iOS 26 Liquid Glass morphing interfaces without breaking backdrop refraction or layout.
 
 ## Requirements
 
@@ -84,6 +85,18 @@ If you modify `project.yml`, regenerate the project with [XcodeGen](https://gith
 
 ```bash
 xcodegen generate
+```
+
+### Option 3: Use the Cursor Skill (`apple-design-skills`)
+
+This repo ships a Cursor Agent Skill at [`.cursor/skills/apple-design-skills/SKILL.md`](./.cursor/skills/apple-design-skills/SKILL.md) (with full geometry, spring presets, and SwiftUI glass patterns in [`references/liquid-glass-morphing.md`](./.cursor/skills/apple-design-skills/references/liquid-glass-morphing.md)).
+
+- **In this repo**: Cursor loads `.cursor/skills/apple-design-skills/` automatically.
+- **Across all your projects**: Copy it to your personal skills directory:
+
+```bash
+mkdir -p ~/.cursor/skills
+cp -R .cursor/skills/apple-design-skills ~/.cursor/skills/apple-design-skills
 ```
 
 ## How It Works (iOS 26 Liquid Glass Notes)
